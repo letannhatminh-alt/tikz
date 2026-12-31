@@ -63,10 +63,10 @@ h1{font-size:clamp(32px,4.3vw,50px);letter-spacing:-.02em;line-height:1.1;font-w
 </style>
 <header class="top"><div class="wrap"><a class="logo" href="#" aria-label="LABMath_Tikz, về đầu trang"><img src="logo.png" alt="LABMath – Applied Mathematical Thinking" width="794" height="302"></a>
 <label class="find"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><input id="q" type="text" placeholder="Tìm: xe, hình nón, góc nâng…" autocomplete="off" aria-label="Tìm hình"><kbd id="kb">/</kbd><button id="clr" aria-label="Xoá tìm kiếm" hidden>×</button></label>
-<nav class="menu"><a href="#kho">Kho hình</a><a class="k" href="#huong-dan">Hướng dẫn</a><button class="b p" id="addBtn" hidden>Thêm hình</button></nav></div></header>
+<nav class="menu"><a href="#kho">Kho hình</a><a class="k" href="ve.html">Vẽ hình</a><a class="k" href="#huong-dan">Hướng dẫn</a><button class="b p" id="addBtn" hidden>Thêm hình</button></nav></div></header>
 <section class="hero"><div class="wrap">
   <div class="say"><p class="brand">LABMath_Tikz</p><h1>Hình vẽ dựng sẵn cho đề Toán</h1><p class="d">Kho hình TikZ cho thầy cô soạn đề. Chép ảnh dán vào Word, tải PDF nét căng, hoặc lấy code LaTeX đã biên dịch thử.</p>
-  <div class="go"><a class="b p" href="#kho">Xem kho hình</a><a class="b" href="#huong-dan">Hướng dẫn lấy hình</a></div></div>
+  <div class="go"><a class="b p" href="#kho">Xem kho hình</a><a class="b" href="ve.html">Tự vẽ hình</a><a class="b" href="#huong-dan">Hướng dẫn lấy hình</a></div></div>
   <div class="show" id="show"><pre id="sCode" aria-label="Code TikZ của hình bên cạnh"></pre><button class="fig" id="sFig" aria-label="Mở hình này"></button><div class="pick" id="sPick"></div></div>
 </div></section>
 <section class="steps" aria-label="Ba bước lấy hình"><ol class="wrap"><li><b>Tìm hình</b><span>Gõ từ khoá, không dấu cũng được, hoặc chọn nhóm.</span></li><li><b>Chọn cách lấy</b><span>Đổi số liệu nếu cần, rồi chép ảnh, PDF hoặc code.</span></li><li><b>Dán vào đề</b><span>Ctrl+V trong Word, hoặc dán code vào file .tex.</span></li></ol></section>
@@ -129,7 +129,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 </div>
 <div class="own"><div><h3>Tự đổi số liệu trên hình</h3><ol><li>Mở hình, bấm nút cam <b>Đổi số liệu, gắn kích thước</b>.</li><li>Bấm vào một cạnh. Mũi tên hai đầu tự gắn vào cạnh đó, chỉ việc gõ số, ví dụ <b>3 cm</b>.</li><li>Kéo chấm xanh để đưa mũi tên ra xa hoặc sát cạnh. Hình có sẵn số thì sửa ở cột bên cạnh.</li><li>Bấm <b>Chép ảnh đã sửa</b> để dán vào Word, hoặc <b>Chép code</b> cho LaTeX.</li></ol><button class="b own1" id="tryE">Thử với một hình</button></div>
 <svg viewBox="0 0 420 230" role="img" aria-label="Hình thang có hai mũi tên kích thước 6 cm và 3 cm"><path d="M120 170V80L320 50V170Z" fill="#ffe2bd" stroke="#0b2350" stroke-width="2"/><g stroke="#0b2350" stroke-width="1.200" fill="#0b2350"><path d="M120 176v26M320 176v26M114 80H90M114 170H90" stroke-width=".8"/><path d="M130 196H310M96 90V160"/><path d="m120 196 12-4-3 4 3 4zM320 196l-12-4 3 4-3 4zM96 80l-4 12 4-3 4 3zM96 170l-4-12 4 3 4-3z" stroke="none"/></g><rect x="194" y="184" width="52" height="24" fill="#fff"/><rect x="84" y="99" width="24" height="52" fill="#fff"/><g fill="#0b2350" font-family="KaTeX_Main,serif" font-size="20" text-anchor="middle"><text x="220" y="203">6 cm</text><text transform="translate(103 125)rotate(-90)">3 cm</text></g></svg></div>
-<p class="lim">Đổi số chỉ đổi chữ ghi trên hình, hình không tự dài ra hay ngắn lại theo số mới.</p>
+<p class="lim">Cần hình chưa có trong kho? Vào <a href="ve.html" style="color:var(--act)">Vẽ hình</a> để tự dựng bằng bộ công cụ GeoGebra rồi chép ảnh hoặc code TikZ. Đổi số chỉ đổi chữ ghi trên hình, hình không tự dài ra hay ngắn lại theo số mới.</p>
 <div class="pair"><div><h3>Nên lấy định dạng nào?</h3><table><thead><tr><th>Loại</th><th>Hợp với</th><th>Lưu ý</th></tr></thead><tbody>
 <tr><td>PNG</td><td>Word, PowerPoint, Google Docs, Zalo</td><td>Phóng quá to sẽ hơi mờ</td></tr>
 <tr><td>PDF</td><td>In ấn, chèn vào LaTeX</td><td>Đúng cỡ gốc</td></tr>

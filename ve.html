@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vẽ hình – LABMath_Tikz</title><link rel="icon" type="image/png" href="owl.png">
+<meta name="description" content="Tự vẽ hình học phẳng, đồ thị hàm số và hình không gian bằng công cụ GeoGebra, rồi chép ảnh vào Word hoặc lấy code TikZ.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a152e);--ink:light-dark(#0b2350,#eef3fc);--mute:light-dark(#55627c,#a6b4d0);--line:light-dark(#dbe2ee,#26365c);--soft:light-dark(#f2f5fb,#152346);--card:light-dark(#fff,#101d3c);--navy:#002f6c;--sun:#ff9a1a;--pit:#0b2350;--act:light-dark(#0a55c4,#8fb8ff);--ok:light-dark(#19743c,#7ed79c);--bad:light-dark(#b3261e,#ff9c92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Be Vietnam Pro",sans-serif;line-height:1.1;margin:0;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:600;white-space:nowrap}
+.b:hover{border-color:var(--ink)}.b.p{background:light-dark(var(--navy),var(--sun));border-color:light-dark(var(--navy),var(--sun));color:light-dark(#fff,var(--pit))}.b.bad{color:var(--bad)}.b:disabled{opacity:.5}
+.b[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--pit)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding-block:10px}
+.logo img,footer img{display:block;height:50px;width:auto;box-sizing:content-box;background:#fff;border-radius:10px;padding:4px 9px}.logo{margin-left:-9px}
+.logo{flex:none}.find{flex:1;max-width:640px;display:flex;align-items:center;border:1.5px solid var(--line);background:var(--soft);border-radius:12px;height:48px;padding:0 4px 0 14px;gap:9px}
+.find:focus-within{border-color:var(--act);background:var(--bg);box-shadow:0 0 0 3px light-dark(#0a55c426,#8fb8ff33)}
+.find input{flex:1;border:0;outline:0;background:none;font-size:16px;height:100%}
+.find button{border:0;background:none;width:40px;height:40px;font-size:20px;color:var(--mute)}
+kbd{font:500 13px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mute);margin-right:8px}
+.menu{display:flex;align-items:center;gap:4px;margin-left:auto}
+.menu a,.menu button:not(.p){border:0;background:none;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;min-height:44px;padding:0 12px;border-radius:9px;display:inline-flex;align-items:center;white-space:nowrap}
+.menu a:hover,.menu button:not(.p):hover{background:var(--soft)}
+
+.menu a[aria-current]{background:light-dark(#002f6c,#fff);color:light-dark(#fff,#0b2350)}
+.top .wrap,.w{max-width:none;padding-inline:max(14px,1.6vw)}.menu{margin-left:auto}.top h1{font:600 20px Lexend,sans-serif;letter-spacing:0}
+.tb{background:light-dark(#002f6c,#0b1d44);color:#fff}.tb .w{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;padding-block:10px}
+.seg{display:flex;gap:4px;background:#ffffff1f;border-radius:11px;padding:4px;overflow-x:auto;max-width:100%}.seg button{border:0;background:none;color:#fff;min-height:42px;padding:0 14px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}.seg button:hover{background:#ffffff1f}.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:#fff;color:#0b2350}
+.tb .b{background:none;border-color:#ffffff80;color:#fff;font-size:15px;padding-inline:13px}.tb .b:hover{border-color:#fff;background:#ffffff14}.tb .b.o{background:var(--sun);border-color:var(--sun);color:var(--pit)}
+.tb .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tb select{background:#ffffff14;color:#fff;border-color:#ffffff80;font-size:15px;min-height:44px;border-radius:10px;border-width:1.5px;padding:0 10px;width:auto;max-width:170px}.tb option{color:#0b2350;background:#fff}
+.app{height:100dvh;min-height:560px;display:flex;flex-direction:column}#stage{flex:1;min-height:0;background:#fff;color:#333;position:relative;overflow:hidden;color-scheme:light}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;color:#55627c;padding:20px}#load b{font:600 20px Lexend,sans-serif;color:#0b2350}
+.tips{padding-block:clamp(30px,4vw,54px);background:var(--soft)}.tips .in{max-width:1240px;margin:0 auto}.tips h2{font-size:28px;margin-bottom:20px}.tips .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.tips article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.tips h3{font-size:19px;margin-bottom:10px}.tips ol{margin:0;padding-left:21px}.tips li{margin-bottom:7px}.tips .src{color:var(--mute);font-size:15px;margin:22px 0 0;max-width:80ch}.tips .src a{color:var(--act)}
+dialog{border:0;padding:0;border-radius:16px;width:min(860px,calc(100vw - 24px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#060b26c9}
+.dh{display:flex;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.dh h2{font-size:21px;margin-right:auto}.sq{width:44px;padding:0;font-size:20px}.bd{padding:16px 18px 20px}.bd p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+pre{margin:0;background:#071a3d;color:#e9edff;border-radius:12px;padding:14px;font:13px/1.55 "JetBrains Mono",monospace;overflow:auto;max-height:46vh}.bd .row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toast{position:fixed;z-index:99;bottom:26px;left:50%;transform:translateX(-50%);background:#0b2350;color:#fff;padding:11px 18px;border-radius:11px;border:0;margin:0;inset-inline-end:auto;top:auto;max-width:90vw}
+@media(max-width:900px){.tips .g{grid-template-columns:minmax(0,1fr)}.tb .r{margin-left:0}.app{height:auto}#stage{flex:none;height:74dvh}}
+@media(max-width:760px){.menu a:not(.k){display:inline-flex}.top .wrap{flex-wrap:nowrap}.menu a{padding:0 8px;font-size:14px}.top h1{display:none}}
+</style></head><body>
+<div class="app">
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="Về LABMath_Tikz"><img src="logo.png" alt="LABMath – Applied Mathematical Thinking" width="794" height="302"></a><h1>Vẽ hình</h1><nav class="menu"><a class="k" href="./#kho">Kho hình</a><a class="k" href="ve.html" aria-current="page">Vẽ hình</a><a class="k" href="./#huong-dan">Hướng dẫn</a></nav></div></header>
+<div class="tb"><div class="w"><div class="seg" id="apps" role="group" aria-label="Loại hình"><button data-app="geometry">Hình học phẳng</button><button data-app="graphing">Đồ thị hàm số</button><button data-app="3d">Hình không gian</button><button data-app="classic">Đầy đủ</button></div>
+<select id="quick" aria-label="Dựng nhanh"><option value="">Dựng nhanh…</option></select>
+<div class="r"><button class="b" id="bw">Nét đen để in</button><button class="b o" id="img">Chép ảnh</button><button class="b o" id="tikz">Lấy code TikZ</button><button class="b" id="png">PNG</button><button class="b" id="pdf">PDF</button><button class="b" id="svg">SVG</button><button class="b" id="sv">Lưu file</button><button class="b" id="op">Mở file</button><input type="file" id="fi" accept=".ggb" hidden></div></div></div>
+<div id="stage"><div id="load"><b>Đang mở công cụ vẽ…</b><span>Lần đầu có thể mất vài giây.</span></div><div id="ggb"></div></div>
+</div>
+<section class="tips"><div class="in"><h2>Vẽ xong lấy hình thế nào?</h2><div class="g">
+<article><h3>Dán vào Word</h3><ol><li>Bấm <b>Nét đen để in</b> nếu đề in đen trắng.</li><li>Bấm <b>Chép ảnh</b>. Phần giấy trắng thừa tự được cắt.</li><li>Sang Word nhấn <b>Ctrl+V</b>.</li></ol></article>
+<article><h3>Dùng trong LaTeX</h3><ol><li>Bấm <b>Lấy code TikZ</b>.</li><li>Chép dòng preamble một lần, rồi chép code vào đề.</li><li>Hình không gian chưa ra được code, dùng <b>PNG</b> hoặc <b>PDF</b>.</li></ol></article>
+<article><h3>Vẽ tiếp lần sau</h3><ol><li>Hình đang vẽ tự nhớ trên máy này.</li><li>Muốn chuyển sang máy khác, bấm <b>Lưu file</b> rồi <b>Mở file</b> ở máy kia.</li><li>File .ggb mở được cả trong GeoGebra.</li></ol></article></div>
+<p class="src">Công cụ vẽ do <a href="https://www.geogebra.org" rel="noopener">GeoGebra</a> cung cấp, miễn phí cho mục đích phi thương mại theo <a href="https://www.geogebra.org/license" rel="noopener">giấy phép của GeoGebra</a>.</p></div></section>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Code TikZ</h2><button class="b sq" id="dx" aria-label="Đóng">×</button></div><div class="bd"><p>Cần có trong preamble:</p><pre id="pre"></pre><div class="row"><button class="b p" id="cc">Chép code</button><button class="b" id="cp">Chép preamble</button><button class="b" id="ct">Tải file .tex</button></div><pre id="code"></pre></div></dialog>
+<div class="toast" id="toast" popover="manual" role="status"></div>
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),mem={get(k){try{return localStorage.getItem('ve-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('ve-'+k,v)}catch{}}};
+let api=null,app=mem.get('app')||'geometry',tt,st,out=null;
+function toast(m){const t=$('#toast');t.textContent=m;try{t.hidePopover()}catch{}t.showPopover();clearTimeout(tt);tt=setTimeout(()=>t.hidePopover(),2800)}
+const QUICK={geometry:[['Tam giác, đường cao','A=(0,0)\nB=(6,0)\nC=(2,4)\nt=Polygon(A,B,C)\nH=Intersect(PerpendicularLine(C,Segment(A,B)),Line(A,B))\nh1=Segment(C,H)'],['Đường tròn ngoại tiếp tam giác','A=(0,0)\nB=(6,0)\nC=(2,4)\nt=Polygon(A,B,C)\nk=Circle(A,B,C)\nO=Center(k)'],['Đường tròn nội tiếp tam giác','A=(0,0)\nB=(6,0)\nC=(2,4)\nt=Polygon(A,B,C)\nk=Incircle(A,B,C)\nI=Center(k)'],['Hình bình hành','A=(0,0)\nB=(5,0)\nD=(1.5,3)\nC=B+D-A\nq=Polygon(A,B,C,D)'],['Lục giác đều','A=(0,0)\nB=(3,0)\np=Polygon(A,B,6)']],
+graphing:[['Parabol','f(x)=x^2-2x-3'],['Hàm bậc ba','f(x)=x^3-3x+1'],['Hàm phân thức','f(x)=(2x+1)/(x-1)'],['Đồ thị sin','f(x)=sin(x)'],['Diện tích dưới đồ thị','f(x)=4-x^2\nS=Integral(f,-2,2)']],
+'3d':[['Hình chóp S.ABCD','A=(0,0,0)\nB=(4,0,0)\nC=(4,4,0)\nD=(0,4,0)\nS=(2,2,5)\nk=Pyramid(A,B,C,D,S)'],['Hình lập phương','A=(0,0,0)\nB=(3,0,0)\nk=Cube(A,B)'],['Hình nón','k=Cone((0,0,0),(0,0,5),2)'],['Hình trụ','k=Cylinder((0,0,0),(0,0,4),2)'],['Mặt cầu','k=Sphere((0,0,0),3)']]};
+QUICK.classic=[...QUICK.geometry,...QUICK.graphing];
+const size=()=>[$('#stage').clientWidth,$('#stage').clientHeight];
+function start(b64){api=null;$('#load').hidden=false;$('#ggb').innerHTML='<div id="gg"></div>';document.querySelectorAll('#apps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===app));$('#quick').innerHTML='<option value="">Dựng nhanh…</option>'+QUICK[app].map((q,i)=>`<option value="${i}">${q[0]}</option>`).join('');mem.set('app',app);
+  if(!self.GGBApplet){$('#load').innerHTML='<b>Chưa mở được công cụ vẽ</b><span>Kiểm tra mạng rồi tải lại trang nhé.</span>';return}
+  const[w,h]=size(),mine=app,P={appName:app,width:w,height:h,showToolBar:true,showAlgebraInput:true,showMenuBar:true,showResetIcon:false,showZoomButtons:true,enableFileFeatures:false,enableUndoRedo:true,enableRightClick:true,enableLabelDrags:true,enableShiftDragZoom:true,errorDialogsActive:true,useBrowserForJS:true,preventFocus:true,language:'vi',country:'VN',borderColor:'#ffffff',appletOnLoad(a){if(mine!==app)return;api=a;$('#load').hidden=true;const keep=()=>{clearTimeout(st);st=setTimeout(()=>{try{a.getBase64(s=>mem.set('g-'+mine,s))}catch{}},900)};try{a.registerStoreUndoListener(keep)}catch{}a.registerAddListener(keep);a.registerUpdateListener(keep);a.registerRemoveListener(keep)}};
+  const s=b64||mem.get('g-'+app);if(s)P.ggbBase64=s;new GGBApplet(P,true).inject('gg')}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>api?.setSize(...size()),200)});
+$('#apps').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.app!==app){app=b.dataset.app;start()}};
+$('#quick').onchange=e=>{const q=QUICK[app][e.target.value];e.target.value='';if(!q||!need())return;api.newConstruction();if(app==='geometry'){api.setAxesVisible(false,false);api.setGridVisible(false)}for(const c of q[1].split('\n'))api.evalCommand(c);if(app==='geometry'||/Polygon/.test(q[1]))api.setCoordSystem(-4,10,-3,6);api.setUndoPoint();toast('Đã dựng '+q[0].toLowerCase()+'. Kéo các điểm để chỉnh')};
+const need=()=>{if(!api)toast('Công cụ vẽ đang mở, đợi chút nhé');return!!api};
+// cắt phần trắng thừa, trả về canvas và khung cắt theo tỉ lệ 0..1
+async function shot(){const im=new Image;im.src='data:image/png;base64,'+api.getPNGBase64(app==='3d'?2:3,false,undefined);await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0);const b=box(g.getImageData(0,0,c.width,c.height));if(!b)return null;const o=document.createElement('canvas');o.width=b[2]-b[0];o.height=b[3]-b[1];o.getContext('2d').drawImage(c,-b[0],-b[1]);return{c:o,f:[b[0]/c.width,b[1]/c.height,b[2]/c.width,b[3]/c.height]}}
+function box({data:d,width:w,height:h}){let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i]<246||d[i+1]<246||d[i+2]<246){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}if(x1<0)return null;const p=Math.round(w*.008)+4;return[Math.max(0,x0-p),Math.max(0,y0-p),Math.min(w,x1+p+1),Math.min(h,y1+p+1)]}
+function save(n,d,t){const a=document.createElement('a');a.href=URL.createObjectURL(d instanceof Blob?d:new Blob([d],{type:t||'text/plain'}));a.download='LABMath_Tikz-'+n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+const EMPTY='Chưa có hình nào để lấy',got=async()=>{if(!need())return null;const s=await shot();if(!s)toast(EMPTY);return s};
+$('#img').onclick=async()=>{if(!need())return;const p=shot().then(s=>{if(!s)throw new Error(EMPTY);return new Promise(f=>s.c.toBlob(f,'image/png'))});try{await navigator.clipboard.write([new ClipboardItem({'image/png':p})]);toast('Đã chép ảnh. Sang Word nhấn Ctrl+V')}catch{const e=await p.then(()=>'Trình duyệt không cho chép ảnh. Thầy cô bấm PNG nhé',e=>e.message);toast(e)}};
+$('#png').onclick=async()=>{const s=await got();if(s)s.c.toBlob(b=>save('hinh-ve.png',b))};
+$('#svg').onclick=async()=>{const s=await got();if(!s)return;if(app==='3d')return toast('Hình không gian chỉ tải được PNG hoặc PDF');api.exportSVG(t=>{if(!t)return toast('Chưa xuất được SVG');const D=new DOMParser().parseFromString(t,'image/svg+xml').documentElement,vb=(D.getAttribute('viewBox')||`0 0 ${parseFloat(D.getAttribute('width'))} ${parseFloat(D.getAttribute('height'))}`).split(/[ ,]+/).map(Number),[a,b,c,d]=s.f;if(vb.every(isFinite)){D.setAttribute('viewBox',[vb[0]+a*vb[2],vb[1]+b*vb[3],(c-a)*vb[2],(d-b)*vb[3]].map(v=>v.toFixed(2)).join(' '));D.setAttribute('width',Math.round((c-a)*vb[2]));D.setAttribute('height',Math.round((d-b)*vb[3]))}save('hinh-ve.svg',new XMLSerializer().serializeToString(D),'image/svg+xml')})};
+async function pdfOf(c,W){
+  const b=await new Promise(f=>c.toBlob(f,'image/jpeg',.96));if(!b)return null;
+  const q=c.height/c.width,H=W*q,o=[],P=[];let n=0;const put=d=>{P.push(d);n+=typeof d==='string'?d.length:d.byteLength},obj=(d,...e)=>{o.push(n);put(o.length+' 0 obj\n'+d);e.forEach(put);put('\nendobj\n')};
+  put('%PDF-1.4\n');obj('<</Type/Catalog/Pages 2 0 R>>');obj('<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W.toFixed(2)} ${H.toFixed(2)}]/Contents 4 0 R/Resources<</XObject<</I 5 0 R>>>>>>`);
+  const t=`q ${W.toFixed(2)} 0 0 ${H.toFixed(2)} 0 0 cm /I Do Q`;obj(`<</Length ${t.length}>>stream\n${t}\nendstream`);
+  obj(`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.size}>>stream\n`,await b.arrayBuffer(),'\nendstream');
+  const e=n;put(`xref\n0 6\n0000000000 65535 f \n${o.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${e}\n%%EOF`);
+  return new Blob(P,{type:'application/pdf'})}
+$('#pdf').onclick=async()=>{const s=await got();if(!s)return;const w=api.getXcoord?Math.min(15,Math.max(4,s.c.width/s.c.height*7)):9,b=await pdfOf(s.c,w*72/2.54);b?save('hinh-ve.pdf',b):toast('Không tạo được PDF')};
+// dọn code TikZ của GeoGebra: bỏ khung giấy thừa, làm tròn số, chỉ giữ gói cần dùng
+function tidy(p,f){p=p.replace(/\r/g,'');const col=p.match(/^\\(definecolor|newcommand).*$/gm)||[],m=p.match(/\\begin\{tikzpicture\}[\s\S]*\\end\{tikzpicture\}/);if(!m)return null;let b=m[0];
+  b=b.replace(/\\clip\s*\(([-\d.eE]+),([-\d.eE]+)\)\s*rectangle\s*\(([-\d.eE]+),([-\d.eE]+)\)/,(_,x0,y0,x1,y1)=>{[x0,y0,x1,y1]=[x0,y0,x1,y1].map(Number);const W=x1-x0,H=y1-y0;return`\\clip (${x0+f[0]*W},${y1-f[3]*H}) rectangle (${x0+f[2]*W},${y1-f[1]*H})`});
+  const rd=t=>t.replace(/-?\d+\.\d{3,}(?:[eE]-?\d+)?/g,n=>String(+(+n).toFixed(3)));const lib=(p.match(/\\usetikzlibrary\{([^}]*)\}/)||[,''])[1],pre=['\\usepackage{tikz}'];if(/\\begin\{axis\}/.test(b))pre.push('\\usepackage{pgfplots}','\\pgfplotsset{compat=1.15}');if(/\\math(bb|frak)|\\text\{|\\sphericalangle/.test(b))pre.push('\\usepackage{amsmath,amssymb}');if(/\\mathscr/.test(b))pre.push('\\usepackage{mathrsfs}');if(/patterns?/.test(b))pre.push('\\usetikzlibrary{patterns}');if(lib)pre.push('\\usetikzlibrary{'+lib+'}');
+  const code=(col.length?'{'+col.map(rd).join('\n')+'\n':'')+rd(b)+(col.length?'\n}':'');return{pre:pre.join('\n'),code}}
+$('#tikz').onclick=async()=>{if(!need())return;if(app==='3d')return toast('Hình không gian chưa ra được code TikZ. Dùng PNG hoặc PDF nhé');const s=await got();if(!s)return;api.exportPGF(p=>{out=p&&tidy(String(p),s.f);if(!out)return toast('Hình này chưa ra được code TikZ');$('#pre').textContent=out.pre;$('#code').textContent=out.code;$('#dlg').showModal()})};
+const cp=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{toast('Trình duyệt chặn chép. Bôi đen code rồi Ctrl+C nhé')}};
+$('#cc').onclick=()=>cp(out.code,'Đã chép code TikZ');$('#cp').onclick=()=>cp(out.pre,'Đã chép preamble');$('#ct').onclick=()=>save('hinh-ve.tex','\\documentclass[border=3pt]{standalone}\n'+out.pre+'\n\\begin{document}\n'+out.code+'\n\\end{document}\n');$('#dx').onclick=()=>$('#dlg').close();$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+$('#bw').onclick=()=>{if(!need())return;const N=api.getAllObjectNames();if(!N.length)return toast(EMPTY);for(const n of N){const t=api.getObjectType(n);api.setColor(n,0,0,0);if(t==='point')api.setPointSize(n,2);else{api.setLineThickness(n,3);api.setFilling(n,0)}}api.setUndoPoint();toast('Đã chuyển sang nét đen. Bấm hoàn tác trong khung vẽ nếu muốn quay lại')};
+$('#sv').onclick=()=>{if(need())api.getBase64(s=>save('hinh-ve.ggb',new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:'application/vnd.geogebra.file'})))};
+$('#op').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!need())return;const r=new FileReader;r.onload=()=>api.setBase64(r.result.split(',')[1],()=>toast('Đã mở '+f.name));r.readAsDataURL(f)};
+Object.assign(self,{tidy,box,ve:()=>api});
+start();
+}
+</script></body></html>
