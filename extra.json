@@ -8,7 +8,16 @@
 ],
 "svg": 0,
 "preamble": "\\usepackage{tikz}",
-"hash": 877657022
+"hash": 877657022,
+"tag": {
+"lv": "12,B",
+"tp": [
+"Toạ độ, vectơ",
+"Toán thực tế"
+],
+"en": "drone, flying",
+"kw": "máy bay không người lái, flycam"
+}
 },
 "fmwnhg7enbhmp": {
 "w": 1046,
@@ -19,7 +28,16 @@
 ],
 "svg": 1,
 "preamble": "\\usepackage{tikz}\n\\usepackage{pgfplots}\n\\pgfplotsset{compat=1.18}\n\\usepgfplotslibrary{fillbetween}\n\\usetikzlibrary{patterns}",
-"hash": 3682235829
+"hash": 3682235829,
+"tag": {
+"lv": "9,10,I,B",
+"tp": [
+"Lượng giác",
+"Toán thực tế"
+],
+"en": "hot air balloon, colourful",
+"kw": "khinh khí cầu"
+}
 },
 "fmwp5h23x8prb": {
 "w": 495,
@@ -30,7 +48,16 @@
 ],
 "svg": 0,
 "preamble": "\\usepackage{tikz}",
-"hash": 3516078282
+"hash": 3516078282,
+"tag": {
+"lv": "8,11",
+"tp": [
+"Thể tích, hình khối",
+"Toán thực tế"
+],
+"en": "lantern, mid autumn, pyramid",
+"kw": "lồng đèn, trung thu, đèn lồng"
+}
 },
 "fmwwam5h345wh": {
 "w": 659,
@@ -41,7 +68,15 @@
 ],
 "svg": 1,
 "preamble": "\\usepackage[utf8]{vietnam}\n\\usepackage{tikz}\n\\usetikzlibrary{calc}",
-"hash": 1248476511
+"hash": 1248476511,
+"tag": {
+"lv": "9,10,11,I",
+"tp": [
+"Lượng giác"
+],
+"en": "swing, pendulum, equilibrium",
+"kw": "xích đu, đánh đu, vị trí cân bằng, góc"
+}
 },
 "fmx7ih0kxwmua": {
 "w": 1020,
@@ -52,7 +87,16 @@
 ],
 "svg": 0,
 "preamble": "\\usepackage{tikz}",
-"hash": 1518059938
+"hash": 1518059938,
+"tag": {
+"lv": "12,B",
+"tp": [
+"Hàm số, đồ thị",
+"Đạo hàm, tích phân"
+],
+"en": "park, lake, cubic graph, road",
+"kw": "công viên, hồ nước, hàm bậc ba, con đường"
+}
 },
 "fmxbcxn248lgg": {
 "w": 1097,
@@ -63,7 +107,16 @@
 ],
 "svg": 1,
 "preamble": "\\usepackage{tikz}\n\\usetikzlibrary{arrows.meta, calc, positioning}",
-"hash": 3645691062
+"hash": 3645691062,
+"tag": {
+"lv": "11,12,B",
+"tp": [
+"Hình không gian",
+"Toạ độ, vectơ"
+],
+"en": "phone on a tripod, forces, 3d",
+"kw": "điện thoại, iphone, giá đỡ, ba chân, lực"
+}
 },
 "fmxbd5okl5240": {
 "w": 1098,
@@ -74,7 +127,15 @@
 ],
 "svg": 0,
 "preamble": "\\usepackage{tikz}\n\\usetikzlibrary{calc}",
-"hash": 2345956752
+"hash": 2345956752,
+"tag": {
+"lv": "3,4,5",
+"tp": [
+"Toán thực tế"
+],
+"en": "rice field, railway, scenery",
+"kw": "cánh đồng, lúa, đường ray, xe lửa"
+}
 },
 "fmxbdbuxncka5": {
 "w": 808,
@@ -85,7 +146,15 @@
 ],
 "svg": 0,
 "preamble": "\\usepackage{tikz}\n\\usetikzlibrary{patterns}",
-"hash": 1221246498
+"hash": 1221246498,
+"tag": {
+"lv": "5,8,I",
+"tp": [
+"Tứ giác, đa giác"
+],
+"en": "brick wall, trapezium, area",
+"kw": "bức tường, gạch, hình thang, diện tích"
+}
 },
 "fmxcne0285btc": {
 "w": 1095,
@@ -96,6 +165,14 @@
 ],
 "svg": 1,
 "preamble": "\\usepackage{tikz}\n% ===== Màu =====\n\\definecolor{wood}{RGB}{226,176,128}\n\\definecolor{woodline}{RGB}{185,130,85}\n\\definecolor{grass}{RGB}{193,250,193}\n\\definecolor{sky}{RGB}{32,170,190}\n\\definecolor{floorc}{RGB}{218,218,218}\n\n% ===== Tham số =====\n\\def\\L{26}     % chiều dài hàng rào trước (số cọc)\n\\def\\M{13}     % vị trí hàng rào giữa\n\\def\\D{10}     % chiều sâu (số cọc hàng rào bên)\n\\def\\H{2.4}    % chiều cao cọc\n\\def\\T{0.35}   % chiều cao mũi cọc\n\\def\\W{0.55}   % bề rộng cọc trước\n\\def\\R{1.25}   % độ cao thanh ngang có đinh\n\n% Cọc mặt trước (mặt phẳng x-y), tâm tại x = #1\n\\newcommand{\\cocTruoc}[1]{%\n\t\\filldraw[fill=wood,draw=woodline,line width=0.4pt,rounded corners=1.2pt]\n\t(#1-\\W/2,0,0) -- (#1-\\W/2,\\H,0) -- (#1,\\H+\\T,0)\n\t-- (#1+\\W/2,\\H,0) -- (#1+\\W/2,0,0) -- cycle;\n\t\\fill[black] (#1,\\R,0) circle (2.2pt);\n}\n\n% Cọc mặt bên (mặt phẳng y-z), đặt tại x = #1, độ sâu z = #2, chiều cao #3\n\\newcommand{\\cocBen}[3]{%\n\t\\filldraw[fill=wood,draw=woodline,line width=0.4pt,rounded corners=1pt]\n\t(#1,0,#2-\\W/2) -- (#1,#3,#2-\\W/2) -- (#1,#3+\\T,#2)\n\t-- (#1,#3,#2+\\W/2) -- (#1,0,#2+\\W/2) -- cycle;\n\t\\fill[black] (#1,\\R,#2) circle (2pt);\n}\n\n% Một hàng rào bên tại x = #1\n\\newcommand{\\raoBen}[1]{%\n\t% thanh ngang\n\t\\filldraw[fill=wood,draw=woodline] (#1,0,0) -- (#1,0.18,0) -- (#1,0.18,\\D) -- (#1,0,\\D) -- cycle;\n\t\\filldraw[fill=wood,draw=woodline] (#1,\\R-0.09,0) -- (#1,\\R+0.09,0) -- (#1,\\R+0.09,\\D) -- (#1,\\R-0.09,\\D) -- cycle;\n\t% cọc từ sau ra trước\n\t\\cocBen{#1}{\\D}{\\H+0.7}\n\t\\foreach \\j in {9.5,8.5,...,0.5} {\\cocBen{#1}{\\j}{\\H}}\n}",
-"hash": 2830137324
+"hash": 2830137324,
+"tag": {
+"lv": "3,4,5",
+"tp": [
+"Toán thực tế"
+],
+"en": "fence, posts, perimeter",
+"kw": "hàng rào, cọc, chu vi, trồng cây"
+}
 }
 }
